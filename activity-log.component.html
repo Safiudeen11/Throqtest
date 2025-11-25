@@ -1,0 +1,46 @@
+<div class="activity-log-wrapper" [formGroup]="searchForm">
+  <span class="d-flex align-items-center justify-content-between mx-3 pt-2 notifcation-stickyheader">
+  <span class="w-100 pr-4">
+    <input id="alert-search" 
+    class="form-control form-control-borderless th-search icon-family b login-black loginblack-ph ng-pristine ng-valid ng-touched" type="search" formControlName="searchData" placeholder="&#xF002; &nbsp; {{'SEARCH' | translate }}" (input)="activityWorklog()" autocomplete="off">
+  </span>
+
+  <div class="d-flex align-items-center justify-content-between">
+    <div class="px-2">
+      <span class="c-2 pointer fnt-12 mc" (click)="clearList()">{{'CLEAR_ALL'|translate}}</span>
+    </div>
+    <div>
+      <span class="c-2 pointer text-danger mc" (click)="closed()" id="close-notifications">
+        {{'CLOSE'|translate}}
+      </span>
+    </div>
+  </div>
+  </span>
+
+      <div *ngFor="let item of value; let i = index">
+        <div class="item mx-3">
+        <span class="d-flex align-items-center mt-0 flex-wrap">
+          <span class="px-2 w-100">
+            <span class="text-link pointer fw-bold fnt-12" *ngIf="!item.isDeleted"  (click)="goToEditIssue(item)"> {{item.fieldValueName}}</span>
+            <span class="fw-bold fnt-12" *ngIf="!!item.isDeleted"> {{item.fieldValueName}}</span>
+            <span class="d-block-no line-1" data-toggle="tooltip" data-placement="top" title="{{item.summary}}">{{!!item.summary ? (item?.summary?.length>20)? (item?.summary | slice:0:20)+'...':(item.summary) : '-'}}</span>
+          </span>
+          <span class="">
+            <div class="comment-card-header text-black fnt-12 d-flex px-2 flex-wrap">
+              <span class="text-black d-flex">
+                <span class="rounded-full bg-primary d-flex justify-content-center align-items-center text-white w-fit">{{getShortName(item?.updatedUserName)}}</span>
+                <span class="badge badge-light text-link fnt-12">{{!!item.updatedUserName ? item.updatedUserName : '-'}}</span>
+              </span> 
+                {{item.action+"_ON" | translate}} {{(item?.updatedDate | date:dateFormats)+', '+chageDateFormet(item?.updatedDate) }}
+            </div>
+          </span>
+        </span>
+        <span>
+            <span class="btn-remove" title="{{'CLEAR'| translate}}" (click)="removeThis(item.id)"><i class="fa fa-times icon-close text-danger"></i></span>
+        </span>
+        </div>
+      </div>
+      <span *ngIf="totalElements > 10 && totalElements !== numberOfElements" class="text-center d-flex justify-content-end mc-text" (click)="pageEvent()" >{{"SHOW_MORE" | translate}}</span>
+      <span *ngIf="!!isLoading && value.length == 0" class="text-danger d-block w-100 text-center">{{"LOADING" | translate }}</span>
+      <span *ngIf="!isLoading && value.length == 0" class="d-block text-danger text-center w-100">{{"NO_NOTIFICATION_FOR_TODAY" |translate }}</span>
+</div>  
